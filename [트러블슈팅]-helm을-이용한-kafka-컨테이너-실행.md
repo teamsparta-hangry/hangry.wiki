@@ -1,5 +1,3 @@
-# Helm을 이용한 Kafka 컨테이너 실행 트러블슈팅
-
 ## 1. Before — 수동 배포 실패
 
 - Spring에서 직접 작성한 `kafka-deployment.yml`과 `kafka-service.yml`을 통해 Kafka를 배포하려고 시도함
