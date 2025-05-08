@@ -114,7 +114,7 @@ public class FailedSlackMessage {
 ```
 
 
-### 2-2)실패 메시지 재전송 로직
+### 2-2) 실패 메시지 재전송 로직
 
 - `@Scheduled`를 사용해 일정 시간마다 실패 메시지를 재시도함
 - 재전송 성공 시 `retryCompleted = true`로 변경
