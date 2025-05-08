@@ -28,7 +28,7 @@ Kafka 메시지를 수신한 후, 단순히 Slack Webhook으로 알람을 전송
 
 Resilience4j와 실패 메시지 저장 구조를 도입하여 메시지 유실을 방지함.
 
-### 1) 적용한 Resilience4j 기능
+## 1) 적용한 Resilience4j 기능
 
 - Retry: 실패 시 재시도
 - RateLimiter: 요청 속도 제한
