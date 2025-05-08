@@ -25,7 +25,7 @@ Kafka 메시지를 수신한 후, 단순히 Slack Webhook으로 알람을 전송
   }
 ```
 
----
+<br>
 
 ## After
 
@@ -64,7 +64,7 @@ public CompletableFuture<SlackMessage> createSlack(String receiverId, Integer my
 }
 ```
 
----
+<br>
 
 ## 실패 메시지 저장 전략
 
@@ -117,7 +117,7 @@ public class FailedSlackMessage {
 }
 ```
 
----
+<br>
 
 ## 실패 메시지 재전송 로직
 
@@ -156,7 +156,7 @@ public class SlackFailService {
 }
 ```
 
----
+<br>
 
 ## 메시지 분산 처리 방식
 
