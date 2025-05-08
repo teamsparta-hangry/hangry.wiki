@@ -1,4 +1,4 @@
-## Before
+## 1. Before
 
 Kafka 메시지를 수신한 후, 단순히 Slack Webhook으로 알람을 전송하는 구조로 구성됨.
 
@@ -24,11 +24,11 @@ Kafka 메시지를 수신한 후, 단순히 Slack Webhook으로 알람을 전송
 ```
 
 
-## After
+## 2. After
 
 Resilience4j와 실패 메시지 저장 구조를 도입하여 메시지 유실을 방지함.
 
-### 적용한 Resilience4j 기능
+### 1) 적용한 Resilience4j 기능
 
 - Retry: 실패 시 재시도
 - RateLimiter: 요청 속도 제한
@@ -62,7 +62,7 @@ public CompletableFuture<SlackMessage> createSlack(String receiverId, Integer my
 ```
 
 
-## 실패 메시지 저장 전략
+## 2-1) 실패 메시지 저장 전략
 
 - 전송 실패 시 메시지를 `p_failed_slack` 테이블에 저장
 - 저장되는 정보에는 수신자 ID, 메시지 내용, 재시도 횟수, 재시도 완료 여부, 생성일 등이 포함됨
@@ -114,7 +114,7 @@ public class FailedSlackMessage {
 ```
 
 
-## 실패 메시지 재전송 로직
+## 2-2)실패 메시지 재전송 로직
 
 - `@Scheduled`를 사용해 일정 시간마다 실패 메시지를 재시도함
 - 재전송 성공 시 `retryCompleted = true`로 변경
@@ -152,7 +152,7 @@ public class SlackFailService {
 ```
 
 
-## 메시지 분산 처리 방식
+## 3) 메시지 분산 처리 방식
 
 - Slack Webhook URL을 3개 구성하고, 라운드 로빈 방식으로 분산 전송함
 - 내부적으로 `AtomicInteger`를 사용해 순차적으로 URL을 선택
