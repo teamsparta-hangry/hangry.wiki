@@ -1,5 +1,3 @@
-# Kafka 이벤트 로깅 및 DLQ 설정
-
 ## Kafka 기반 리뷰-포인트 연동 이벤트 처리 트러블슈팅 및 검증 기록
 
 ### 1. 문제 정의
@@ -10,8 +8,6 @@
   - DLQ(Dead Letter Queue) 설정이 정상적으로 동작하는지 확인
   - `review-service`에서 실패 이벤트를 수신하고, 리뷰 롤백 로직이 잘 작동하는지 검증
   - Zipkin, Prometheus, Grafana를 통해 로깅·트레이싱·모니터링 시각화 여부 확인
-
-<br>
 
 ### 2. 진행 과정
 
@@ -40,8 +36,6 @@
   - 리뷰 롤백 요청 및 완료 로그가 출력됨
   - Hibernate 로그를 통해 `is_deleted=true`로 soft delete가 실행된 것을 확인
   - Zipkin UI에서 review-service 내부의 트랜잭션 흐름이 traceId를 기준으로 정상 추적됨
-
-<br>
 
 ### 3. 요약
 
