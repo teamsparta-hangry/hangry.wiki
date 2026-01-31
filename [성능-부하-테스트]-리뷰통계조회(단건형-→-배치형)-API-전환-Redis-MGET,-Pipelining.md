@@ -1,5 +1,3 @@
-# [성능/부하 테스트] 리뷰통계조회(단건형 → 배치형) API 전환 Redis MGET, Pipelining
-
 리뷰 통계 배치 조회 API에 Redis 캐시를 적용하고, **체계적인 성능 튜닝을 통해 목표 성능(p95 < 800ms, 실패율 < 1%)을 달성**한 과정을 정리한 문서입니다.
 
 ---
@@ -221,10 +219,47 @@
   <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
 </p>
 
-
-
-
 ### 핵심 지표
+
+**1)ALLMISS(콜드 스타트) k6테스트 결과 로그**
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/2b25380b-cf30-4d37-8ad8-9d7ef1e60bea" width="48%">
+  <img src="https://github.com/user-attachments/assets/9bd802c7-71cd-4a71-b8b2-05f5918c3176" width="48%">
+</p>
+<p align="center">
+  <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
+</p>
+
+**2)ALLMISS(워밍업 완료) k6테스트 결과 로그**
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/5209aa6a-622f-40e7-b539-af8b46185d32" width="48%">
+  <img src="https://github.com/user-attachments/assets/d8ed18ff-07d8-4035-99f0-d3d6ceeb9726" width="48%">
+</p>
+<p align="center">
+  <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
+</p>
+
+**3)ALLHIT k6테스트 결과 로그**
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/078b180b-3b08-48e2-9322-b82630305993" width="48%">
+  <img src="https://github.com/user-attachments/assets/a1a6acf4-3717-468e-9853-4690b39d2b14" width="48%">
+</p>
+<p align="center">
+  <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
+</p>
+
+**4)MIXED k6테스트 결과 로그**
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/e16c5734-6b7d-4542-b5db-54f30e2785ad" width="48%">
+  <img src="https://github.com/user-attachments/assets/ee35d982-f1a4-4d0b-80ba-e60b67657b4c" width="48%">
+</p>
+<p align="center">
+  <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
+</p>
 
 | 시나리오                  | p95             | 평균    | 중앙값   | 실패율 | 목표 달성        |
 | ------------------------- | --------------- | ------- | -------- | ------ | ---------------- |
