@@ -86,7 +86,9 @@
 ---
 
 ## 📊 최종 성능 결과 (설정 A: 40/15s)
+
 ### 1) ALLMISS (Cold Start) - 캐시 워밍업 전/후 비교
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/7c5815fc-f1bd-428b-8949-6740c4cef13f" width="48%">
   <img src="https://github.com/user-attachments/assets/af23773d-f65e-4241-8937-4c62c71f4ea5" width="48%">
@@ -95,7 +97,7 @@
   <sub>좌: 캐시 초반 (Cold Start) / 우: 캐시 워밍업 이후</sub>
 </p>
 
->Cold Start 구간에서 p95 지연이 발생하지만, 캐시 워밍업 이후 DB Fallback이 급감하며 응답 시간이 안정화됨
+> 좌: 초반엔 Hit Ratio·Full Hit 비율이 낮고, 우: 워밍업 후 100%로 올라가며 DB 부하가 사라짐.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/c057ffb5-02d5-4ebf-a6df-e21a185871b3" width="48%">
@@ -105,6 +107,8 @@
   <sub>좌: CacheHit(per-item) / 우: CacheMiss(per-item)</sub>
 </p>
 
+> 좌: 워밍업 구간에서 Cache Hit이 급증했다가 안정화되고, 우: Cache Miss는 초반에만 있다가 0으로 수렴함.
+
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/b87b32dd-ba79-441f-87a7-2d196ad3e9dd" width="48%">
   <img src="https://github.com/user-attachments/assets/bbabe38c-28eb-49ef-9e66-b68d82e57707" width="48%">
@@ -113,6 +117,8 @@
   <sub>좌: CacheLookup(per-item) / 우: DBFallback(per-item)</sub>
 </p>
 
+> 좌: 조회량(Cache Lookup)이 피크를 찍은 뒤 줄어들고, 우: DB Fallback이 그때 잠깐 올랐다가 빠르게 0으로 떨어짐.
+
 <p align = "center">
 <img src="https://github.com/user-attachments/assets/3ad4dfe8-6f4c-438e-86fa-fb21c640696b" width="800">
 </p>
@@ -120,7 +126,10 @@
   <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
 </p>
 
+> Cold Start 구간에서 Gateway 평균·Service p95가 수 초까지 올랐다가, 워밍업 후 수백 ms 이하로 안정되는 회복 곡선.
+
 ### 2) ALLMISS(워밍업 완료 상태 후 식당ID 캐시 전부 의도적 삭제)
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/8666504a-1f7e-4678-971c-eef992af6b4e" width="800">
 </p>
@@ -128,7 +137,7 @@
   <sub>Cache Hit Ratio(per-item), Full Hit Request Ratio(per-request) 100%</sub>
 </p>
 
->이미 DB, Redis 워밍업 상태라 캐시가 없는 상황에서도 바로 CacheHit 100%, Full Miss Request Ratio(per-request) 급감
+> 캐시를 비웠어도 이미 워밍업된 DB/Redis 덕분에 Hit Ratio·Full Hit이 곧바로 100%로 복구됨.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a46474bc-ada2-4481-9f05-365eeae1a6c9" width="48%">
@@ -138,6 +147,8 @@
   <sub>좌: CacheHit(per-item) / 우: CacheMiss(per-item)</sub>
 </p>
 
+> 좌: Cache Hit이 짧은 구간에서 피크를 찍고, 우: Cache Miss는 거의 없거나 매우 낮은 수준에 머묾.
+
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/f3b02304-a1aa-4494-8647-9495f2caa6a6" width="48%">
   <img src="https://github.com/user-attachments/assets/b8da1b26-41ae-458b-bbbe-41b6eaf4beda" width="48%">
@@ -146,6 +157,8 @@
   <sub>좌: CacheLookup(per-item) / 우: DBFallback(per-item)</sub>
 </p>
 
+> 좌: Lookup 트래픽이 몰리는 구간이 보이고, 우: DB Fallback은 소량만 있다가 곧 0으로 수렴함.
+
 <p align = "center">
 <img src="https://github.com/user-attachments/assets/2375e1f6-5467-4cc4-99f9-5f982a5126fe" width="800">
 </p>
@@ -153,7 +166,10 @@
   <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
 </p>
 
+> 캐시가 비었던 순간만 잠깐 지연이 있다가, 곧바로 낮은 ms 대로 안정되는 패턴.
+
 ### 3) ALLHIT(식당ID 모두 Redis 캐시에 저장되어 있는 상황)
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/491e23a0-924e-4168-b239-d0846ca21529" width="800">
 </p>
@@ -161,7 +177,7 @@
   <sub>Cache Hit Ratio(per-item), Full Hit Request Ratio(per-request) 100%</sub>
 </p>
 
->캐시 전체 히트 상황에서 Redis MGET + Pipeline 구조의 이상적 성능 한계 확인
+> 모든 요청이 캐시에서 처리되어 Hit Ratio·Full Hit 100%, DB 부하 0%인 이상 구간.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/e4ddcec3-cd08-4d5b-9275-0becb35c2d3d" width="48%">
@@ -171,6 +187,8 @@
   <sub>좌: CacheHit(per-item) / 우: CacheMiss(per-item)</sub>
 </p>
 
+> 좌: Cache Hit만 높게 유지되고, 우: Cache Miss는 전 구간 0으로, 완전 히트 상태.
+
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/304c9b7c-57e2-4da6-903c-fb2f4b284e28" width="48%">
   <img src="https://github.com/user-attachments/assets/47d53945-6277-4d40-a87e-a6e5953cfb28" width="48%">
@@ -179,6 +197,8 @@
   <sub>좌: CacheLookup(per-item) / 우: DBFallback(per-item)</sub>
 </p>
 
+> 좌: Lookup량이 부하 구간에 맞게 피크를 보이고, 우: DB Fallback은 전 구간 0.
+
 <p align = "center">
 <img src="https://github.com/user-attachments/assets/168c7d48-1774-42ad-9041-7460cc8a7847" width="800">
 </p>
@@ -186,7 +206,12 @@
   <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
 </p>
 
+> Gateway 평균·Service p95 모두 낮은 ms대로 유지되어, 캐시 전 히트 시 응답이 가장 안정적임.
+
+**>> 캐시 전체 히트 상황에서 Redis MGET + Pipeline 구조의 이상적 성능 한계 확인**
+
 ### 4) MIXED(식당ID 캐시 10개중 5개 삭제한 상황: 실제 운영시점)
+
 <p align="center">
   <img src="https://github.com/user-attachments/assets/34424226-b079-481c-826f-04988f74b136" width="800">
 </p>
@@ -194,7 +219,7 @@
   <sub>Cache Hit Ratio(per-item), Full Hit Request Ratio(per-request) 100%</sub>
 </p>
 
->부분 미스 상황에서도 배치 단위 Cache-Aside + Pipeline 구조로 p95를 안정적으로 유지
+> 캐시 일부만 비었는데도 Hit·Full Hit이 100%에 가깝고, 부분 미스 후 빠르게 회복하는 모습.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/5c38f541-ae60-416e-87dc-e0b7a02e1a5c" width="48%">
@@ -204,6 +229,8 @@
   <sub>좌: CacheHit(per-item) / 우: CacheMiss(per-item)</sub>
 </p>
 
+> 좌: Cache Hit이 주를 이루고, 우: Cache Miss는 짧게 소량만 올랐다가 다시 0 근처로 내려감.
+
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/22ccd5a3-256a-428c-b721-bdb6ef47aae5" width="48%">
   <img src="https://github.com/user-attachments/assets/3b01ea96-6ce2-451a-8bf4-ed5c5fdcc96e" width="48%">
@@ -212,6 +239,8 @@
   <sub>좌: CacheLookup(per-item) / 우: DBFallback(per-item)</sub>
 </p>
 
+> 좌: Lookup 트래픽이 몰리는 구간이 있고, 우: 그때 DB Fallback이 잠깐 올랐다가 빠르게 감소함.
+
 <p align = "center">
 <img src="https://github.com/user-attachments/assets/025c2bfa-8c19-48e5-8294-fd787c34f528" width="800">
 </p>
@@ -219,7 +248,11 @@
   <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
 </p>
 
-### 핵심 지표
+> 부분 미스 구간에서 잠깐 지연이 있어도, 곧 낮은 ms대로 돌아와 p95가 안정적으로 유지됨.
+
+**>> 부분 미스 상황에서도 배치 단위 Cache-Aside + Pipeline 구조로 p95를 안정적으로 유지**
+
+### k6 테스트 결과 로그 (설정A)
 
 **1)ALLMISS(콜드 스타트) k6테스트 결과 로그**
 
@@ -260,6 +293,8 @@
 <p align="center">
   <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
 </p>
+
+### 핵심 지표
 
 | 시나리오                  | p95             | 평균    | 중앙값   | 실패율 | 목표 달성        |
 | ------------------------- | --------------- | ------- | -------- | ------ | ---------------- |
@@ -448,6 +483,45 @@
 
 **결과:**
 
+- Grafana 대시보드(ALLHIT)
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b715a041-1e30-4c33-916a-f9382439911f" width="800">
+</p>
+<p align="center">
+  <sub>CacheHit, FullHit, FullMiss</sub>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7a6c8406-1f4f-455e-91ca-46aa68c75f60" width="800">
+</p>
+<p align="center">
+  <sub>ParitialHit, BatchSize, ResponseTime</sub>
+</p>
+
+- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그**
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/6fa99e18-85a0-4a03-bef5-d9e32a34cca2" width="800">
+</p>
+<p align="center">
+  <sub>ALLMISS TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/119b9413-2a08-4138-b00e-6c662387187f" width="800">
+</p>
+<p align="center">
+  <sub>ALLHIT TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/ab13bbe4-11ac-4cbf-82f5-7ea7f91e8c8b" width="800">
+</p>
+<p align="center">
+  <sub>MIXED TOTAL RESULTS</sub>
+</p>
+
 - ✅ ALLHIT p95: 765.2ms (목표 달성)
 - ✅ MIXED p95: 444.26ms (목표 달성)
 - ⚠️ ALLMISS p95: 7.73s (DB 조회 병목으로 여전히 높음)
@@ -574,6 +648,45 @@
 - ✅ HikariCP 기본 설정 적용 (`maximum-pool-size: 20`, `connection-timeout: 3000ms`)
 
 **결과:**
+
+- Grafana 대시보드(ALLHIT)
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b715a041-1e30-4c33-916a-f9382439911f" width="800">
+</p>
+<p align="center">
+  <sub>CacheHit, FullHit, FullMiss</sub>
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7a6c8406-1f4f-455e-91ca-46aa68c75f60" width="800">
+</p>
+<p align="center">
+  <sub>ParitialHit, BatchSize, ResponseTime</sub>
+</p>
+
+- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그**
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/6fa99e18-85a0-4a03-bef5-d9e32a34cca2" width="800">
+</p>
+<p align="center">
+  <sub>ALLMISS TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/119b9413-2a08-4138-b00e-6c662387187f" width="800">
+</p>
+<p align="center">
+  <sub>ALLHIT TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/ab13bbe4-11ac-4cbf-82f5-7ea7f91e8c8b" width="800">
+</p>
+<p align="center">
+  <sub>MIXED TOTAL RESULTS</sub>
+</p>
 
 - ✅ ALLHIT p95: 135.48ms (목표 달성)
 - ✅ MIXED p95: 292.01ms (목표 달성)
@@ -906,6 +1019,10 @@
 
 - 캐시 워밍업이 매우 빠르게 완료되어 실제 운영 환경에서도 안정적 성능 기대
 - 콜드 스타트는 예상된 동작이며, 워밍업 후 정상화되는 패턴으로 시스템 회복력 입증
+- **콜드 스타트 p95는 “SLA 대상이 아닌 구간”으로 정의했고, 핵심 평가는 워밍업 완료 후 구간**이다.
+- 콜드 스타트의 p95는 DB fallback + 커넥션 대기 시간이 반영된 정상 동작이며, 핵심은 실패율 0%와 워밍업 후 SLA 달성이다.
+- 시스템이 붕괴하지 않고 빠르게 회복하여 워밍업 완료 후 정상화
+- **시스템 회복력(resilience) 입증**: 최악 상황에서도 안정성을 유지하며 빠르게 정상화되는 패턴 확인
 
 ### 2. 배치 캐시 전략의 효과
 
@@ -948,44 +1065,6 @@
 - `maximum-pool-size = (동시 요청 수 × 평균 DB 쿼리 시간) / 타임아웃 시간`
 - `connection-timeout = (최대 대기 요청 수 × 평균 쿼리 시간) + 여유 시간`
 - HikariCP 메트릭(`active`, `pending`, `timeout`) 모니터링 기반 튜닝
-
----
-
-## 📊 대표 테스트 결과
-
-### A. 콜드 스타트 증명 (시스템 회복력)
-
-**시나리오:** ALLMISS (콜드 스타트)
-
-- **조건:** docker-compose up 직후, 캐시 비어있는 상태
-- **결과:**
-  - p95: 7.25s (예상된 콜드 스타트 동작)
-  - 실패율: 0.00%
-  - Full Miss Request Ratio: 초반 100% → 약 1분 내 0%로 전환
-
-**의미:**
-
-- **콜드 스타트 p95는 “SLA 대상이 아닌 구간”으로 정의했고, 핵심 평가는 워밍업 완료 후 구간**이다.
-- 콜드 스타트의 p95는 DB fallback + 커넥션 대기 시간이 반영된 정상 동작이며, 핵심은 실패율 0%와 워밍업 후 SLA 달성이다.
-- 시스템이 붕괴하지 않고 빠르게 회복하여 워밍업 완료 후 정상화
-- **시스템 회복력(resilience) 입증**: 최악 상황에서도 안정성을 유지하며 빠르게 정상화되는 패턴 확인
-
-### B. 워밍업 완료 성능 증명 (목표 달성)
-
-**시나리오:** ALLMISS (워밍업 완료), ALLHIT, MIXED
-
-- **조건:** 워밍업 후 동일한 스크립트 실행
-- **결과:**
-  - ALLMISS (워밍업 완료): p95 = **264.62ms** ✅ (목표 대비 67% 여유)
-  - ALLHIT: p95 = **123.97ms** ✅ (목표 대비 85% 여유)
-  - MIXED: p95 = **245.75ms** ✅ (목표 대비 69% 여유)
-  - 모든 시나리오에서 실패율 0% 유지
-
-**의미:**
-
-- 워밍업 완료 후 모든 시나리오에서 p95 < 800ms 목표 완벽 달성
-- 실패율 0%로 시스템 안정성 확보
-- **성능 최적화 성공 입증**
 
 ---
 
@@ -1068,31 +1147,6 @@
 - **Full Hit Request Ratio**: `full_hit_total / request_total * 100` - DB 부하 감소 효과
 - **Full Miss Request Ratio**: `full_miss_total / request_total * 100` - 워밍업 패턴 분석
 
-### 주요 Grafana 패널 쿼리
-
-#### 1. p95 Response Time (Review Service 기준)
-
-**설정 요구사항:**
-
-- `application.yml`에 `percentiles-histogram: http.server.requests: true` 설정 필요
-- Histogram 타입으로 변경되어야 `_bucket` 메트릭 생성
-
-#### 2. Cache Hit Ratio (Per-Item)
-
-**기대 값:**
-
-- ALLMISS: 초기 0-20% → 워밍업 후 100%
-- ALLHIT: 100%
-- MIXED: 워밍업 후 100%
-
-#### 3. Full Hit Request Ratio (Per-Request)
-
-**의미:** DB 조회 없이 캐시만으로 처리된 요청 비율
-
-#### 4. Cache Hit / Miss Rate (Per-Item)
-
-**의미:** 초당 캐시 Hit/Miss/DB Fallback 발생 횟수
-
 ### 메트릭 설계 특징
 
 1. **Per-Item vs Per-Request 명확히 분리**
@@ -1140,4 +1194,4 @@
   - 예: ALLMISS 워밍업 상태에서 579.38ms vs 콜드 스타트에서 8.05s
   - 이는 정상적인 동작이며, 시스템 회복력을 보여주는 지표로 해석
 - **테스트 프로토콜 준수**: 재현 가능한 결과를 위해 표준화된 테스트 프로토콜(`TEST_PROTOCOL_GUIDE.md`) 준수 필요
-- 핵심 지표(p95, 실패율)는 k6 결과를 기준으로 하며, Grafana는 내부 분석용으로 활용 
+- 핵심 지표(p95, 실패율)는 k6 결과를 기준으로 하며, Grafana는 내부 분석용으로 활용
