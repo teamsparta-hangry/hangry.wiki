@@ -124,41 +124,104 @@
 
 ### 2) ALLMISS(워밍업 완료 상태 후 식당ID 캐시 전부 의도적 삭제)
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7c5815fc-f1bd-428b-8949-6740c4cef13f" width="48%">
-  <img src="https://github.com/user-attachments/assets/af23773d-f65e-4241-8937-4c62c71f4ea5" width="48%">
+  <img src="https://github.com/user-attachments/assets/8666504a-1f7e-4678-971c-eef992af6b4e" width="800">
 </p>
 <p align="center">
-  <sub>좌: 캐시 초반 (Cold Start) / 우: 캐시 워밍업 이후</sub>
+  <sub>Cache Hit Ratio(per-item), Full Hit Request Ratio(per-request) 100%</sub>
 </p>
 
-
-
-
-
->Cold Start 구간에서 p95 지연이 발생하지만, 캐시 워밍업 이후 DB Fallback이 급감하며 응답 시간이 안정화됨
+>이미 DB, Redis 워밍업 상태라 캐시가 없는 상황에서도 바로 CacheHit 100%, Full Miss Request Ratio(per-request) 급감
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c057ffb5-02d5-4ebf-a6df-e21a185871b3" width="48%">
-  <img src="https://github.com/user-attachments/assets/a6e294ca-9761-457e-8252-8984216595c5" width="48%">
+  <img src="https://github.com/user-attachments/assets/a46474bc-ada2-4481-9f05-365eeae1a6c9" width="48%">
+  <img src="https://github.com/user-attachments/assets/e5d55ce2-455f-444d-bac6-b6d33dd64337" width="48%">
 </p>
 <p align="center">
   <sub>좌: CacheHit(per-item) / 우: CacheMiss(per-item)</sub>
 </p>
 
 <p align = "center">
-  <img src="https://github.com/user-attachments/assets/b87b32dd-ba79-441f-87a7-2d196ad3e9dd" width="48%">
-  <img src="https://github.com/user-attachments/assets/bbabe38c-28eb-49ef-9e66-b68d82e57707" width="48%">
+  <img src="https://github.com/user-attachments/assets/f3b02304-a1aa-4494-8647-9495f2caa6a6" width="48%">
+  <img src="https://github.com/user-attachments/assets/b8da1b26-41ae-458b-bbbe-41b6eaf4beda" width="48%">
 </p>
 <p align="center">
   <sub>좌: CacheLookup(per-item) / 우: DBFallback(per-item)</sub>
 </p>
 
 <p align = "center">
-<img src="https://github.com/user-attachments/assets/3ad4dfe8-6f4c-438e-86fa-fb21c640696b" width="800">
+<img src="https://github.com/user-attachments/assets/2375e1f6-5467-4cc4-99f9-5f982a5126fe" width="800">
 </p>
 <p align="center">
   <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
 </p>
+
+### 3) ALLHIT(식당ID 모두 Redis 캐시에 저장되어 있는 상황)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/491e23a0-924e-4168-b239-d0846ca21529" width="800">
+</p>
+<p align="center">
+  <sub>Cache Hit Ratio(per-item), Full Hit Request Ratio(per-request) 100%</sub>
+</p>
+
+>캐시 전체 히트 상황에서 Redis MGET + Pipeline 구조의 이상적 성능 한계 확인
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e4ddcec3-cd08-4d5b-9275-0becb35c2d3d" width="48%">
+  <img src="https://github.com/user-attachments/assets/fada4282-0ea9-4998-a66e-f5a5d8a672bb" width="48%">
+</p>
+<p align="center">
+  <sub>좌: CacheHit(per-item) / 우: CacheMiss(per-item)</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/304c9b7c-57e2-4da6-903c-fb2f4b284e28" width="48%">
+  <img src="https://github.com/user-attachments/assets/47d53945-6277-4d40-a87e-a6e5953cfb28" width="48%">
+</p>
+<p align="center">
+  <sub>좌: CacheLookup(per-item) / 우: DBFallback(per-item)</sub>
+</p>
+
+<p align = "center">
+<img src="https://github.com/user-attachments/assets/168c7d48-1774-42ad-9041-7460cc8a7847" width="800">
+</p>
+<p align="center">
+  <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
+</p>
+
+### 4) MIXED(식당ID 캐시 10개중 5개 삭제한 상황: 실제 운영시점)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/34424226-b079-481c-826f-04988f74b136" width="800">
+</p>
+<p align="center">
+  <sub>Cache Hit Ratio(per-item), Full Hit Request Ratio(per-request) 100%</sub>
+</p>
+
+>부분 미스 상황에서도 배치 단위 Cache-Aside + Pipeline 구조로 p95를 안정적으로 유지
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5c38f541-ae60-416e-87dc-e0b7a02e1a5c" width="48%">
+  <img src="https://github.com/user-attachments/assets/efc7693b-800a-4a89-9fa7-dee9bb02e518" width="48%">
+</p>
+<p align="center">
+  <sub>좌: CacheHit(per-item) / 우: CacheMiss(per-item)</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/22ccd5a3-256a-428c-b721-bdb6ef47aae5" width="48%">
+  <img src="https://github.com/user-attachments/assets/3b01ea96-6ce2-451a-8bf4-ed5c5fdcc96e" width="48%">
+</p>
+<p align="center">
+  <sub>좌: CacheLookup(per-item) / 우: DBFallback(per-item)</sub>
+</p>
+
+<p align = "center">
+<img src="https://github.com/user-attachments/assets/025c2bfa-8c19-48e5-8294-fd787c34f528" width="800">
+</p>
+<p align="center">
+  <sub>Gateway p95(ResponseTime) 평균 / Review-service p95(ResponseTime) histogram 비교</sub>
+</p>
+
+
 
 
 ### 핵심 지표
@@ -939,10 +1002,6 @@
 
 ## 📊 모니터링 메트릭 개요
 
-**Grafana 대시보드 캡처 이미지 삽입 위치**
-
-**[Grafana 대시보드 이미지]**
-
 ### 핵심 메트릭 구조
 
 본 프로젝트는 **Per-Item**과 **Per-Request** 두 가지 기준으로 메트릭을 설계하여, 캐시 효율과 운영 안정성을 각각 측정합니다.
@@ -1046,7 +1105,4 @@
   - 예: ALLMISS 워밍업 상태에서 579.38ms vs 콜드 스타트에서 8.05s
   - 이는 정상적인 동작이며, 시스템 회복력을 보여주는 지표로 해석
 - **테스트 프로토콜 준수**: 재현 가능한 결과를 위해 표준화된 테스트 프로토콜(`TEST_PROTOCOL_GUIDE.md`) 준수 필요
-- 핵심 지표(p95, 실패율)는 k6 결과를 기준으로 하며, Grafana는 내부 분석용으로 활용
-
----
-> 1. * 
+- 핵심 지표(p95, 실패율)는 k6 결과를 기준으로 하며, Grafana는 내부 분석용으로 활용 
