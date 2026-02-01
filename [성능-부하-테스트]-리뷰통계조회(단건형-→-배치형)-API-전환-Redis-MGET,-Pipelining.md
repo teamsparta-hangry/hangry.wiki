@@ -496,10 +496,10 @@
   <img src="https://github.com/user-attachments/assets/7a6c8406-1f4f-455e-91ca-46aa68c75f60" width="800">
 </p>
 <p align="center">
-  <sub>ParitialHit, BatchSize, ResponseTime</sub>
+  <sub>ParitialHit, BatchSize, ResponseTime(Gateway평균 vs review-service)</sub>
 </p>
 
-- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그**
+- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
 
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/6fa99e18-85a0-4a03-bef5-d9e32a34cca2" width="800">
@@ -649,40 +649,41 @@
 
 **결과:**
 
-- Grafana 대시보드(ALLHIT)
+- Grafana 대시보드(ALLMISS)
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b715a041-1e30-4c33-916a-f9382439911f" width="800">
+  <img src="https://github.com/user-attachments/assets/a5be40aa-4a27-446a-ad2f-56ba179e379f" width="48%">
+  <img src="https://github.com/user-attachments/assets/9bcf3af5-8df1-4658-85fe-0d2049359b01" width="48%">
 </p>
 <p align="center">
-  <sub>CacheHit, FullHit, FullMiss</sub>
+  <sub>좌: 캐시 초반 (Cold Start) / 우: 캐시 워밍업 이후</sub>
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7a6c8406-1f4f-455e-91ca-46aa68c75f60" width="800">
+  <img src="https://github.com/user-attachments/assets/e322def8-5095-41fa-8c73-f492bb19b2e8" width="800">
 </p>
 <p align="center">
-  <sub>ParitialHit, BatchSize, ResponseTime</sub>
+  <sub>ParitialHit, BatchSize, ResponseTime(Gateway평균 vs review-service)</sub>
 </p>
 
-- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그**
+- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
 
 <p align = "center">
-  <img src="https://github.com/user-attachments/assets/6fa99e18-85a0-4a03-bef5-d9e32a34cca2" width="800">
+  <img src="https://github.com/user-attachments/assets/b23129df-cfb2-4941-a309-bec71ac5926c" width="800">
 </p>
 <p align="center">
   <sub>ALLMISS TOTAL RESULTS</sub>
 </p>
 
 <p align = "center">
-  <img src="https://github.com/user-attachments/assets/119b9413-2a08-4138-b00e-6c662387187f" width="800">
+  <img src="https://github.com/user-attachments/assets/c512e4dc-26b1-4de6-b498-e3265b0e2741" width="800">
 </p>
 <p align="center">
   <sub>ALLHIT TOTAL RESULTS</sub>
 </p>
 
 <p align = "center">
-  <img src="https://github.com/user-attachments/assets/ab13bbe4-11ac-4cbf-82f5-7ea7f91e8c8b" width="800">
+  <img src="https://github.com/user-attachments/assets/fc4d0276-ba83-4e11-b6a0-69228fb7da9f" width="800">
 </p>
 <p align="center">
   <sub>MIXED TOTAL RESULTS</sub>
@@ -807,6 +808,29 @@
 
 **결과:**
 
+- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/b2e7bed5-604a-4f22-8dc1-c989e86d62ee" width="800">
+</p>
+<p align="center">
+  <sub>ALLMISS TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/e8c897d2-3236-4501-b0bb-e0f893e12ba9" width="800">
+</p>
+<p align="center">
+  <sub>ALLHIT TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/672cd72a-311f-4788-8bce-9ec6776e753d" width="800">
+</p>
+<p align="center">
+  <sub>MIXED TOTAL RESULTS</sub>
+</p>
+
 - ✅ **실패율 2.95% → 0%** (완전 제거)
 - ✅ 체크 성공률 100% 달성
 - ⚠️ ALLMISS p95: 8.47s (타임아웃 증가로 인한 대기 시간 반영)
@@ -830,6 +854,29 @@
 - ✅ `connection-timeout: 15000 → 8000ms` (불필요한 대기 시간 제거)
 
 **결과:**
+
+- ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/825bdbbf-badb-4a1b-bc1d-759ea36fce94" width="800">
+</p>
+<p align="center">
+  <sub>ALLMISS TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/09550100-53b2-42ee-b665-003b4c28259e" width="800">
+</p>
+<p align="center">
+  <sub>ALLHIT TOTAL RESULTS</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/f8c5b21a-073e-4768-b2a4-954318ef056a" width="800">
+</p>
+<p align="center">
+  <sub>MIXED TOTAL RESULTS</sub>
+</p>
 
 - ✅ ALLMISS p95: 8.47s → **579.38ms** (목표 달성!, 워밍업 상태)
 - ✅ 실패율 0% 유지
@@ -957,6 +1004,40 @@
 - **설정 B (30/8s)**: 운영 친화 설정 - `maximum-pool-size: 30`, `connection-timeout: 8000ms`
 
 **비교 결과:**
+
+- 설정A VS 설정B / k6 각 시나리오 테스트 결과 로그
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/9c21caa1-1e24-4046-8512-9af82ddf6a0f" width="48%">
+  <img src="https://github.com/user-attachments/assets/3610c545-1ef0-4381-99cb-68cefed47352" width="48%">
+</p>
+<p align="center">
+  <sub>좌: 설정A (ALLMISS<콜드스타트>) / 우: 설정B (ALLMISS<콜드스타트>)</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/efbbb02c-946a-4d17-9ac5-ae0200fb604f" width="48%">
+  <img src="https://github.com/user-attachments/assets/051c8abd-0e19-4db7-a000-beb681c1383e" width="48%">
+</p>
+<p align="center">
+  <sub>좌: 설정A (ALLMISS<워밍업완료>) / 우: 설정B (ALLMISS<워밍업완료>)</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/84f9769f-faf7-4523-a565-8c41032a4818" width="48%">
+  <img src="https://github.com/user-attachments/assets/60e6522c-bf17-45fc-8e0a-1727626b8b62" width="48%">
+</p>
+<p align="center">
+  <sub>좌: 설정A (ALLHIT) / 우: 설정B (ALLHIT)</sub>
+</p>
+
+<p align = "center">
+  <img src="https://github.com/user-attachments/assets/4bcb9db1-d3b5-4f4e-89f0-cd8212a7a906" width="48%">
+  <img src="https://github.com/user-attachments/assets/dbf06ee9-ca61-473f-a879-58acc0929480" width="48%">
+</p>
+<p align="center">
+  <sub>좌: 설정A (MIXED) / 우: 설정B (MIXED)</sub>
+</p>
 
 | 시나리오                  | 지표   | 설정 A (40/15s) | 설정 B (30/8s) | 선택       |
 | ------------------------- | ------ | --------------- | -------------- | ---------- |
