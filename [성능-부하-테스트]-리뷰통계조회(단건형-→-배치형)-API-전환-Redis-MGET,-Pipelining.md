@@ -254,7 +254,7 @@
 
 ### k6 테스트 결과 로그 (설정A)
 
-**1)ALLMISS(콜드 스타트) k6테스트 결과 로그**
+**1) ALLMISS(콜드 스타트) k6테스트 결과 로그**
 
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/2b25380b-cf30-4d37-8ad8-9d7ef1e60bea" width="48%">
@@ -264,7 +264,7 @@
   <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
 </p>
 
-**2)ALLMISS(워밍업 완료) k6테스트 결과 로그**
+**2) ALLMISS(워밍업 완료) k6테스트 결과 로그**
 
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/5209aa6a-622f-40e7-b539-af8b46185d32" width="48%">
@@ -274,7 +274,7 @@
   <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
 </p>
 
-**3)ALLHIT k6테스트 결과 로그**
+**3) ALLHIT k6테스트 결과 로그**
 
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/078b180b-3b08-48e2-9322-b82630305993" width="48%">
@@ -284,7 +284,7 @@
   <sub>좌: k6테스트 실행 초기 / 우: TOTAL RESULTS</sub>
 </p>
 
-**4)MIXED k6테스트 결과 로그**
+**4) MIXED k6테스트 결과 로그**
 
 <p align = "center">
   <img src="https://github.com/user-attachments/assets/e16c5734-6b7d-4542-b5db-54f30e2785ad" width="48%">
@@ -895,6 +895,10 @@
 
 **공식:**
 
+```
+maximum-pool-size = (동시 요청 수 × 평균 DB 쿼리 시간) / 타임아웃 시간
+```
+
 **실제 적용:**
 
 - **동시 요청 수:** 50 VU (k6 테스트 기준)
@@ -932,6 +936,10 @@
 
 **공식:**
 
+```
+connection-timeout = (최대 대기 요청 수 × 평균 쿼리 시간) + 여유 시간
+```
+
 **실제 적용:**
 
 - **최대 대기 요청 수:** 50 VU - 30 (풀 크기) = 20개
@@ -958,6 +966,12 @@
 **3. Executor 풀 크기 결정 기준**
 
 **공식:**
+
+```
+corePoolSize = 동시 캐시 저장 작업 수의 50-70%
+maxPoolSize = 동시 캐시 저장 작업 수의 100-150%
+queueCapacity = (최대 동시 요청 수 × 배치 크기) × 2
+```
 
 **실제 적용:**
 
