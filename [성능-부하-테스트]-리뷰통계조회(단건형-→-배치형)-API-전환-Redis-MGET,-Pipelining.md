@@ -2,7 +2,7 @@
 
 ---
 
-## > 개요
+## 개요
 
 <img src="https://github.com/user-attachments/assets/f9c6afff-85cb-436b-94a8-31661110524b" width="800"><br>
 
@@ -11,7 +11,7 @@
 
 ---
 
-## > 기대 효과
+## 기대 효과
 
 **1) 성능 향상**
 
@@ -109,7 +109,7 @@
 
 > 좌: 워밍업 구간에서 Cache Hit이 급증했다가 안정화되고, 우: Cache Miss는 초반에만 있다가 0으로 수렴함.
 
-<p align = "center">
+<p align= "center">
   <img src="https://github.com/user-attachments/assets/b87b32dd-ba79-441f-87a7-2d196ad3e9dd" width="48%">
   <img src="https://github.com/user-attachments/assets/bbabe38c-28eb-49ef-9e66-b68d82e57707" width="48%">
 </p>
@@ -119,7 +119,7 @@
 
 > 좌: 조회량(Cache Lookup)이 피크를 찍은 뒤 줄어들고, 우: DB Fallback이 그때 잠깐 올랐다가 빠르게 0으로 떨어짐.
 
-<p align = "center">
+<p align="center">
 <img src="https://github.com/user-attachments/assets/3ad4dfe8-6f4c-438e-86fa-fb21c640696b" width="800">
 </p>
 <p align="center">
@@ -149,7 +149,7 @@
 
 > 좌: Cache Hit이 짧은 구간에서 피크를 찍고, 우: Cache Miss는 거의 없거나 매우 낮은 수준에 머묾.
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/f3b02304-a1aa-4494-8647-9495f2caa6a6" width="48%">
   <img src="https://github.com/user-attachments/assets/b8da1b26-41ae-458b-bbbe-41b6eaf4beda" width="48%">
 </p>
@@ -159,7 +159,7 @@
 
 > 좌: Lookup 트래픽이 몰리는 구간이 보이고, 우: DB Fallback은 소량만 있다가 곧 0으로 수렴함.
 
-<p align = "center">
+<p align="center">
 <img src="https://github.com/user-attachments/assets/2375e1f6-5467-4cc4-99f9-5f982a5126fe" width="800">
 </p>
 <p align="center">
@@ -189,7 +189,7 @@
 
 > 좌: Cache Hit만 높게 유지되고, 우: Cache Miss는 전 구간 0으로, 완전 히트 상태.
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/304c9b7c-57e2-4da6-903c-fb2f4b284e28" width="48%">
   <img src="https://github.com/user-attachments/assets/47d53945-6277-4d40-a87e-a6e5953cfb28" width="48%">
 </p>
@@ -199,7 +199,7 @@
 
 > 좌: Lookup량이 부하 구간에 맞게 피크를 보이고, 우: DB Fallback은 전 구간 0.
 
-<p align = "center">
+<p align="center">
 <img src="https://github.com/user-attachments/assets/168c7d48-1774-42ad-9041-7460cc8a7847" width="800">
 </p>
 <p align="center">
@@ -231,7 +231,7 @@
 
 > 좌: Cache Hit이 주를 이루고, 우: Cache Miss는 짧게 소량만 올랐다가 다시 0 근처로 내려감.
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/22ccd5a3-256a-428c-b721-bdb6ef47aae5" width="48%">
   <img src="https://github.com/user-attachments/assets/3b01ea96-6ce2-451a-8bf4-ed5c5fdcc96e" width="48%">
 </p>
@@ -241,7 +241,7 @@
 
 > 좌: Lookup 트래픽이 몰리는 구간이 있고, 우: 그때 DB Fallback이 잠깐 올랐다가 빠르게 감소함.
 
-<p align = "center">
+<p align="center">
 <img src="https://github.com/user-attachments/assets/025c2bfa-8c19-48e5-8294-fd787c34f528" width="800">
 </p>
 <p align="center">
@@ -256,7 +256,7 @@
 
 **1) ALLMISS(콜드 스타트) k6테스트 결과 로그**
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/2b25380b-cf30-4d37-8ad8-9d7ef1e60bea" width="48%">
   <img src="https://github.com/user-attachments/assets/9bd802c7-71cd-4a71-b8b2-05f5918c3176" width="48%">
 </p>
@@ -266,7 +266,7 @@
 
 **2) ALLMISS(워밍업 완료) k6테스트 결과 로그**
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/5209aa6a-622f-40e7-b539-af8b46185d32" width="48%">
   <img src="https://github.com/user-attachments/assets/d8ed18ff-07d8-4035-99f0-d3d6ceeb9726" width="48%">
 </p>
@@ -276,7 +276,7 @@
 
 **3) ALLHIT k6테스트 결과 로그**
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/078b180b-3b08-48e2-9322-b82630305993" width="48%">
   <img src="https://github.com/user-attachments/assets/a1a6acf4-3717-468e-9853-4690b39d2b14" width="48%">
 </p>
@@ -286,7 +286,7 @@
 
 **4) MIXED k6테스트 결과 로그**
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/e16c5734-6b7d-4542-b5db-54f30e2785ad" width="48%">
   <img src="https://github.com/user-attachments/assets/ee35d982-f1a4-4d0b-80ba-e60b67657b4c" width="48%">
 </p>
@@ -496,26 +496,26 @@
   <img src="https://github.com/user-attachments/assets/7a6c8406-1f4f-455e-91ca-46aa68c75f60" width="800">
 </p>
 <p align="center">
-  <sub>ParitialHit, BatchSize, ResponseTime(Gateway평균 vs review-service)</sub>
+  <sub>PartialHit, BatchSize, ResponseTime(Gateway평균 vs review-service)</sub>
 </p>
 
 - ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/6fa99e18-85a0-4a03-bef5-d9e32a34cca2" width="800">
 </p>
 <p align="center">
   <sub>ALLMISS TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/119b9413-2a08-4138-b00e-6c662387187f" width="800">
 </p>
 <p align="center">
   <sub>ALLHIT TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/ab13bbe4-11ac-4cbf-82f5-7ea7f91e8c8b" width="800">
 </p>
 <p align="center">
@@ -668,21 +668,21 @@
 
 - ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/b23129df-cfb2-4941-a309-bec71ac5926c" width="800">
 </p>
 <p align="center">
   <sub>ALLMISS TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/c512e4dc-26b1-4de6-b498-e3265b0e2741" width="800">
 </p>
 <p align="center">
   <sub>ALLHIT TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/fc4d0276-ba83-4e11-b6a0-69228fb7da9f" width="800">
 </p>
 <p align="center">
@@ -810,21 +810,21 @@
 
 - ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/b2e7bed5-604a-4f22-8dc1-c989e86d62ee" width="800">
 </p>
 <p align="center">
   <sub>ALLMISS TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/e8c897d2-3236-4501-b0bb-e0f893e12ba9" width="800">
 </p>
 <p align="center">
   <sub>ALLHIT TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/672cd72a-311f-4788-8bce-9ec6776e753d" width="800">
 </p>
 <p align="center">
@@ -857,21 +857,21 @@
 
 - ALLMISS/ALLHIT/MIXED k6테스트 결과 로그
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/825bdbbf-badb-4a1b-bc1d-759ea36fce94" width="800">
 </p>
 <p align="center">
   <sub>ALLMISS TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/09550100-53b2-42ee-b665-003b4c28259e" width="800">
 </p>
 <p align="center">
   <sub>ALLHIT TOTAL RESULTS</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/f8c5b21a-073e-4768-b2a4-954318ef056a" width="800">
 </p>
 <p align="center">
@@ -1021,7 +1021,7 @@ queueCapacity = (최대 동시 요청 수 × 배치 크기) × 2
 
 - 설정A VS 설정B / k6 각 시나리오 테스트 결과 로그
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/9c21caa1-1e24-4046-8512-9af82ddf6a0f" width="48%">
   <img src="https://github.com/user-attachments/assets/3610c545-1ef0-4381-99cb-68cefed47352" width="48%">
 </p>
@@ -1029,7 +1029,7 @@ queueCapacity = (최대 동시 요청 수 × 배치 크기) × 2
   <sub>좌: 설정A (ALLMISS<콜드스타트>) / 우: 설정B (ALLMISS<콜드스타트>)</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/efbbb02c-946a-4d17-9ac5-ae0200fb604f" width="48%">
   <img src="https://github.com/user-attachments/assets/051c8abd-0e19-4db7-a000-beb681c1383e" width="48%">
 </p>
@@ -1037,7 +1037,7 @@ queueCapacity = (최대 동시 요청 수 × 배치 크기) × 2
   <sub>좌: 설정A (ALLMISS<워밍업완료>) / 우: 설정B (ALLMISS<워밍업완료>)</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/84f9769f-faf7-4523-a565-8c41032a4818" width="48%">
   <img src="https://github.com/user-attachments/assets/60e6522c-bf17-45fc-8e0a-1727626b8b62" width="48%">
 </p>
@@ -1045,7 +1045,7 @@ queueCapacity = (최대 동시 요청 수 × 배치 크기) × 2
   <sub>좌: 설정A (ALLHIT) / 우: 설정B (ALLHIT)</sub>
 </p>
 
-<p align = "center">
+<p align="center">
   <img src="https://github.com/user-attachments/assets/4bcb9db1-d3b5-4f4e-89f0-cd8212a7a906" width="48%">
   <img src="https://github.com/user-attachments/assets/dbf06ee9-ca61-473f-a879-58acc0929480" width="48%">
 </p>
@@ -1112,12 +1112,9 @@ queueCapacity = (최대 동시 요청 수 × 배치 크기) × 2
 
 **의미:**
 
-- 캐시 워밍업이 매우 빠르게 완료되어 실제 운영 환경에서도 안정적 성능 기대
-- 콜드 스타트는 예상된 동작이며, 워밍업 후 정상화되는 패턴으로 시스템 회복력 입증
-- **콜드 스타트 p95는 “SLA 대상이 아닌 구간”으로 정의했고, 핵심 평가는 워밍업 완료 후 구간**이다.
-- 콜드 스타트의 p95는 DB fallback + 커넥션 대기 시간이 반영된 정상 동작이며, 핵심은 실패율 0%와 워밍업 후 SLA 달성이다.
-- 시스템이 붕괴하지 않고 빠르게 회복하여 워밍업 완료 후 정상화
-- **시스템 회복력(resilience) 입증**: 최악 상황에서도 안정성을 유지하며 빠르게 정상화되는 패턴 확인
+- **시스템 회복력**: 콜드 스타트는 예상된 동작이며, 워밍업 후 빠르게 정상화된다. 최악 상황에서도 시스템이 붕괴하지 않고 회복하는 패턴을 확인했다.
+- **평가 기준**: 콜드 스타트 p95는 SLA 대상이 아니며, 핵심은 워밍업 완료 후 구간에서의 실패율 0% 및 p95 SLA 달성이다.
+- 캐시 워밍업이 빠르게 완료되므로 실제 운영 환경에서도 안정적 성능을 기대할 수 있다.
 
 ### 2. 배치 캐시 전략의 효과
 
