@@ -1287,12 +1287,6 @@ queueCapacity = (최대 동시 요청 수 × 배치 크기) × 2
    - 본 구현에서는 요청 단위 Full-hit / Full-miss 지표와 Per-Item hit/miss 지표를 분리하여 측정
    - 요청 단위에서는 Full Hit 또는 Full Miss 상태로 처리되며, 이는 일관성 있는 캐시 동작을 보장하는 설계 특성
 
-**상세 메트릭 정의 및 Grafana 설정 가이드:**
-
-- [메트릭 정의서 (Metric Contract)](./GrafanaMetrics/METRIC_CONTRACT.md) - 모든 메트릭의 상세 정의
-- [Grafana 설정 가이드](./GrafanaMetrics/METRICS_SETUP_AND_GRAFANA_GUIDE.md) - 상세 쿼리 및 패널 설정
-- [Grafana 대시보드 세팅 가이드](./GrafanaMetrics/GRAFANA_SETUP_AND_TEST_GUIDE.md) - 대시보드 구성 가이드
-
 ---
 
 ## 📝 테스트 환경 한계 및 해석
